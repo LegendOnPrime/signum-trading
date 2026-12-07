@@ -1,0 +1,9 @@
+requests
+# pandas must stay below 3.x on this machine: Windows Smart App Control is
+# enforcing (HKLM\SYSTEM\CurrentControlSet\Control\CI\Policy
+# VerifiedAndReputablePolicyState = 1) and blocks pandas 3.x's unsigned
+# extension modules at import ("An Application Control policy has blocked this
+# file"). SAC has no per-file allowlist and can only be disabled permanently,
+# so pin instead. numpy's wheels are unaffected.
+pandas<3
+numpy

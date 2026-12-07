@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Market-data caches (large, regenerable via rebuild/src/cache_data.py)
+rebuild/data/cache/
+rebuild/data/cache_v2/
+*.pkl
+
+# Logs
+*.log
+
+# Secrets
+.env
+.env.*
+*.key
+secrets*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
