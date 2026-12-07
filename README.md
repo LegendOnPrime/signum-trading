@@ -6,7 +6,7 @@ A small, real-money experiment in LLM-driven crypto perp trading, and the backte
 
 > **Not financial advice.** This repository documents a failed trading experiment. Nothing here is a recommendation to trade anything. Leveraged perpetual futures can lose your whole deposit fast. Do not run this code with money.
 
-Sources for every number below are the author's private project notes (an Obsidian wiki page and two memory notes, last updated 2026-08-09) and the result files in `rebuild/data/`. Dates are when each fact was recorded. If a number is not recorded, this README says so instead of estimating it.
+Sources for every number below are the author's private project notes (last updated 2026-08-09) and the result files in `rebuild/data/`. Dates are when each fact was recorded. If a number is not recorded, this README says so instead of estimating it.
 
 ---
 
@@ -72,16 +72,16 @@ Live window: **2026-07-06 to 2026-07-26** (went live Jul 6; last successful fill
 
 | Metric | Value | Source / date |
 |---|---|---|
-| Starting capital | **$97.21** USDC (baseline, 2026-07-05) | wiki, 2026-07-26 |
-| Ending balance (flat, all positions closed) | **$94.23** (verified `USDC 94.2282730`, `positions: []`) | wiki + memory, 2026-07-26 |
-| Net P&L | **-$2.98 (-3.1%)** over ~3 weeks | wiki + memory, 2026-07-26 |
+| Starting capital | **$97.21** USDC (baseline, 2026-07-05) | notes, 2026-07-26 |
+| Ending balance (flat, all positions closed) | **$94.23** (verified `USDC 94.2282730`, `positions: []`) | notes, 2026-07-26 |
+| Net P&L | **-$2.98 (-3.1%)** over ~3 weeks | notes, 2026-07-26 |
 | Positions opened | **20** in 19 days | bot logs, recovered 2026-08-05 |
 | Win rate / closed-trade count | **Not recorded** as a single figure | n/a |
-| Closing costs at wind-down | ~$171 total notional x ~0.045% taker = **~$0.08** | wiki, 2026-07-26 |
+| Closing costs at wind-down | ~$171 total notional x ~0.045% taker = **~$0.08** | notes, 2026-07-26 |
 
 The ~3-week figure includes about 5 days when the bot could not trade (see section 4).
 
-**Where the P&L came from** (wiki, 2026-08-05). The four positions still open at wind-down closed net positive: UNI **+$4.47** (held 16 days), POL **+$2.74** (5 days), GRAM **+$4.32** (19 days), ETHFI **-$2.79** (10 days), a total of **+$8.74**. The other **16 shorter trades (1-7 days) lost about -$11.7**. Mean holding time for closed trades was **1.4 days for longs and 3.0 days for shorts**. Longs exit on the outer band, so they are structurally hair-triggered.
+**Where the P&L came from** (notes, 2026-08-05). The four positions still open at wind-down closed net positive: UNI **+$4.47** (held 16 days), POL **+$2.74** (5 days), GRAM **+$4.32** (19 days), ETHFI **-$2.79** (10 days), a total of **+$8.74**. The other **16 shorter trades (1-7 days) lost about -$11.7**. Mean holding time for closed trades was **1.4 days for longs and 3.0 days for shorts**. Longs exit on the outer band, so they are structurally hair-triggered.
 
 **Verdict at the time:** no demonstrated edge, on a sample too short to condemn it either.
 

@@ -1,17 +1,17 @@
 """Phase 0 backtest: BTC-only Gaussian Channel long/short perp strategy on Hyperliquid.
 
-Scope decision (user, 2026-08-04): BTC only first, to prove the full trade
+Scope decision (2026-08-04): BTC only first, to prove the full trade
 loop (entries/exits, leverage, $10 min notional, fees, funding) before
 expanding to a multi-asset universe. Not a byte-for-byte Signum replica —
-wiki/projects/signum-trading-routines.md documents Signum's LONG exit rule
+The project notes document Signum's LONG exit rule
 ("close below the upper GC band") and rough short logic, but never its exact
 long-entry rule or precise short mechanics. This uses the standard/vanilla
 Gaussian Channel breakout as the best-documented public baseline:
 
   Long entry:  close crosses above gc_upper
-  Long exit:   close closes back below gc_upper          (per the wiki)
+  Long exit:   close closes back below gc_upper          (per the project notes)
   Short entry: close crosses below gc_lower
-  Short exit:  close closes back above gc_lower, OR +35% take-profit (per the wiki)
+  Short exit:  close closes back above gc_lower, OR +35% take-profit (per the project notes)
 
 Single position at a time (long, short, or flat) — the 2-long/2-short cap
 and hedge logic only matter once multiple assets are in play.
@@ -24,11 +24,11 @@ import pandas as pd
 from gaussian_channel import gaussian_channel
 from hyperliquid_data import get_candles_chunked, get_funding_history
 
-TAKER_FEE = 0.00045       # ~0.045%, matches the closing-cost note in the wiki
+TAKER_FEE = 0.00045       # ~0.045%, matches the closing-cost note in the project notes
 LEVERAGE = 6
 MARGIN_FRACTION = 0.20    # of current NAV, per Signum's actual (bug-fixed) sizing
 MIN_NOTIONAL = 10.0       # Hyperliquid's enforced minimum order size
-SHORT_TAKE_PROFIT = 0.35  # ~35% per the wiki
+SHORT_TAKE_PROFIT = 0.35  # ~35% per the project notes
 
 
 def load_coin(coin: str, days: int = 730) -> tuple[pd.DataFrame, pd.Series]:
@@ -185,7 +185,7 @@ def run_backtest(df: pd.DataFrame, fs: pd.Series, start_nav: float) -> dict:
 
 if __name__ == "__main__":
     # Out-of-sample check: identical strategy code, unchanged, applied to ETH.
-    # Same discipline as crypto-algo's PBR test — an edge that only shows up
+    # Same discipline as an earlier pullback-strategy test — an edge that only shows up
     # on BTC's specific 2-year price path is curve-fit, not real.
     for coin in ("BTC", "ETH"):
         df, fs = load_coin(coin, days=730)

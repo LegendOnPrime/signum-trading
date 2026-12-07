@@ -2,7 +2,7 @@
 
 Reimplementation of the "Gaussian Channel [DW]" TradingView indicator that
 Signum's Trend Radar was built on. Signum never published its exact
-poles/period/multiplier — wiki/projects/signum-trading-routines.md flags
+poles/period/multiplier — the project notes flag
 "likely poles=4, period=144, mult=1.414" as unconfirmed; treat these as a
 starting point to validate against, not ground truth.
 
