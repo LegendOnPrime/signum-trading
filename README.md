@@ -227,3 +227,7 @@ Every bucket shorter than 15 days lost money.
 ## Disclaimer
 
 Not financial advice. Educational record of a failed experiment, provided as-is with no warranty. Past backtest or live results do not predict future results. Trading leveraged derivatives can lose more than you expect, quickly.
+
+## License
+
+MIT. See [`LICENSE`](LICENSE). You need your own API keys and accounts for any service this code talks to. None are included.
